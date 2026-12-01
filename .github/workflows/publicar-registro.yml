@@ -1,0 +1,29 @@
+# Publica o server.json no registro oficial de MCP. O repositório se identifica por OIDC: nenhum segredo guardado.
+name: Publicar no registro de MCP
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Teste da ponte
+        run: node --test
+      - name: Baixar o mcp-publisher (versão e hash fixos)
+        env:
+          VERSAO: v1.8.21
+          HASH: ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59
+        run: |
+          set -euo pipefail
+          curl -fsSL -o mcp.tgz "https://github.com/modelcontextprotocol/registry/releases/download/${VERSAO}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${HASH}  mcp.tgz" | sha256sum -c -
+          tar xzf mcp.tgz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.thiagoholtz/leadia-mcp-cnpj",
+  "title": "LeadIA: empresas do Brasil (CNPJ)",
+  "description": "Count Brazilian companies by activity and city and look up a CNPJ. No account, read-only.",
+  "version": "1.0.0",
+  "websiteUrl": "https://leadia.reveno.com.br/mcp-cnpj",
+  "repository": { "url": "https://github.com/thiagoholtz/leadia-mcp-cnpj", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://leadia.reveno.com.br/mcp/publico" }]
+}

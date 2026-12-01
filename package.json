@@ -1,0 +1,14 @@
+{
+  "name": "leadia-mcp-cnpj",
+  "version": "1.0.0",
+  "description": "MCP server for Brazilian companies (CNPJ, Receita Federal): count companies by activity and city, quote a list and look up a CNPJ. No account, read-only.",
+  "type": "module",
+  "bin": { "leadia-mcp-cnpj": "bin/leadia-mcp-cnpj.mjs" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "homepage": "https://leadia.reveno.com.br/mcp-cnpj",
+  "repository": { "type": "git", "url": "https://github.com/thiagoholtz/leadia-mcp-cnpj.git" },
+  "keywords": ["mcp", "model-context-protocol", "cnpj", "receita-federal", "brazil", "brasil", "open-data"],
+  "private": true
+}
